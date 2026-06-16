@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /login
+Disallow: /.env
+Disallow: /search-result?keyword=
+Allow: /*.css
+Allow: /*.js
+
+Sitemap: https://capequi.com/sitemap.xml

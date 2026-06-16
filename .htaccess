@@ -1,0 +1,48 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Force HTTPS and non-www
+    RewriteCond %{HTTPS} off [OR]
+    RewriteCond %{HTTP_HOST} ^www\.capequi\.com$ [NC]
+    RewriteRule ^(.*)$ https://capequi.com/$1 [R=301,L]
+
+ 
+
+RewriteRule ^brand/hoesch-metallurgie-gmbh-germany$ https://capequi.com/ [R=301,L]
+RewriteRule ^other-products/molten-metal-level-sensors$ https://capequi.com/ [R=301,L]
+    # Redirect double-hyphen URLs to single-hyphen versions
+    Redirect 301 /application/metal-treatment--metallurgy https://capequi.com/application/metal-treatment-metallurgy
+    Redirect 301 /application/hydraulic--metal-working-fluids https://capequi.com/application/hydraulic-metal-working-fluids
+    Redirect 301 /brand/trennex---geigerco-schmierstoff-chemie-gmbh---germany https://capequi.com/brand/trennex-geigerco-schmierstoff-chemie-gmbh-germany
+    Redirect 301 /brand/lac-sro---czech-republic https://capequi.com/brand/lac-sro-czech-republic
+    Redirect 301 /brand/ceranovis-gmbh---germany https://capequi.com/brand/ceranovis-gmbh-germany
+Redirect 301 /about-us-main https://capequi.com/aboutus
+Redirect 301 /brand/ceramtec-gmbh-germany https://capequi.com/other-products/advanced-ceramics
+
+    # Remove trailing slash (except homepage)
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteCond %{REQUEST_URI} !^/$
+    RewriteRule ^ %1 [R=301,L]
+
+    # Laravel front controller
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# PHP version handler (Auto-managed by cPanel)
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83___lsphp .php .php8 .phtml
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
